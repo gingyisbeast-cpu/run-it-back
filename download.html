@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download · Run It Back</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.dl a.card { display: block; padding: 22px; border: 1px solid var(--line); border-radius: 6px; color: var(--text-2); text-decoration: none; }
+.dl a.card:hover { border-color: var(--accent); }
+.dl .os { color: var(--text); font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.dl .req { margin-top: 4px; font-size: 14px; color: var(--muted); }
+.dl .go { display: inline-block; margin-top: 16px; padding: 10px 16px; border-radius: 5px; background: var(--accent); color: #000; font-weight: 750; }
+.dl a.card.mine { border-color: var(--accent); }
+.steps h2 { margin-top: 40px; }
+.steps ol { padding-left: 20px; }
+.steps li { margin: 6px 0; }
+.note { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--accent); background: #111; font-size: 14.5px; }
+@media (max-width: 640px) { .dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon.png" alt=""><a href="./">Run It Back</a><nav><a href="./">Home</a><a href="download.html">Download</a><a href="privacy.html">Privacy</a></nav></header>
+
+  <h1>Download</h1>
+  <p class="lede">Free. Version <span id="ver">0.9.0</span>. It takes about 5 minutes to set up, plus a short wait for Google to email your history.</p>
+
+  <div class="dl">
+    <a class="card" id="win" href="https://github.com/gingyisbeast-cpu/run-it-back/releases/latest/download/RunItBack-Windows.exe">
+      <div class="os">Windows</div><div class="req">Windows 10 or 11</div><span class="go">Download for Windows</span>
+    </a>
+    <a class="card" id="mac" href="https://github.com/gingyisbeast-cpu/run-it-back/releases/latest/download/RunItBack-Mac.zip">
+      <div class="os">Mac</div><div class="req">Apple Silicon (M1 or newer)</div><span class="go">Download for Mac</span>
+    </a>
+  </div>
+
+  <div class="steps">
+    <h2>Windows: opening it the first time</h2>
+    <ol>
+      <li>Open <strong>RunItBack-Windows.exe</strong> from your Downloads.</li>
+      <li>Windows may show "Windows protected your PC". That's normal for small apps that aren't from a big company. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+      <li>Optional: move the file somewhere permanent first, like your Desktop or Documents.</li>
+    </ol>
+
+    <h2>Mac: opening it the first time</h2>
+    <ol>
+      <li>Open <strong>RunItBack-Mac.zip</strong> to unzip it, then drag <strong>RunItBack</strong> into your <strong>Applications</strong> folder.</li>
+      <li>Open it. macOS will say it can't check the app for malware. Click <strong>Done</strong>.</li>
+      <li>Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to RunItBack. Then click <strong>Open</strong>.</li>
+    </ol>
+
+    <h2>Then, inside the app</h2>
+    <ol>
+      <li><strong>Get your YouTube history:</strong> click <strong>Get my history</strong> and follow the steps. Google emails you a download link, usually within an hour.</li>
+      <li><strong>Connect YouTube:</strong> click <strong>Sign in with Google</strong>. Google will warn that the app isn't verified. Click <strong>Advanced</strong>, then <strong>Go to Run It Back</strong>, then <strong>Continue</strong>.</li>
+      <li><strong>Make your Top 200:</strong> once the history download is in your Downloads folder, click <strong>Make my Top 200</strong>.</li>
+    </ol>
+    <p class="note">Your watch history stays on your computer. The app only manages its own private playlist on your YouTube account. <a href="privacy.html">Privacy policy</a>.</p>
+  </div>
+
+  <footer>Run It Back · <a href="privacy.html">Privacy policy</a> · Not affiliated with Google or YouTube.</footer>
+</div>
+<script>
+  // highlight the right download for this computer
+  const mac = /Mac/i.test(navigator.platform || navigator.userAgent);
+  document.getElementById(mac ? "mac" : "win").classList.add("mine");
+  fetch("version.json").then(r => r.json()).then(v => { document.getElementById("ver").textContent = v.version; }).catch(() => {});
+</script>
+</body>
+</html>
