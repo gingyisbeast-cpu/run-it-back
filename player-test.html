@@ -4,7 +4,7 @@
 const ids = location.hash.slice(1).split(","); let i = 0; const log = m => document.getElementById("log").textContent += m + "\n";
 window.onYouTubeIframeAPIReady = () => { const p = new YT.Player("p", { width: 356, height: 200, host: "https://www.youtube-nocookie.com", videoId: ids[0],
   playerVars: { autoplay: 1, mute: 1, playsinline: 1, origin: location.origin },
-  events: { onReady: () => log("ready"), onStateChange: e => log("state " + e.data + " " + ids[i]),
+  events: { onReady: () => { log("ready"); p.mute(); p.playVideo(); setTimeout(() => log("time " + p.getCurrentTime().toFixed(1) + " state " + p.getPlayerState()), 9000); }, onStateChange: e => log("state " + e.data + " " + ids[i]),
             onError: e => { log("ERROR " + e.data + " " + ids[i]); if (++i < ids.length) p.loadVideoById(ids[i]); } } }); };
 const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.append(s);
 </script></body></html>
